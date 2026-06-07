@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eugene Yarcia | Business Intelligence Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f172a;
+      color: white;
+      line-height: 1.6;
+    }
+    .container { max-width: 1180px; margin: auto; padding: 0 24px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15,23,42,.94);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+    }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+    .logo { font-size: 20px; font-weight: 800; }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; }
+    .nav-links a:hover { color: white; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 60px;
+      align-items: center;
+      padding: 90px 0 70px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      color: #cbd5e1;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    h1 { font-size: 56px; line-height: 1.05; letter-spacing: -1.8px; margin-bottom: 24px; }
+    h2 { font-size: 38px; line-height: 1.15; margin-bottom: 28px; }
+    h3 { font-size: 24px; margin-bottom: 12px; }
+    p { color: #cbd5e1; }
+    .hero p { font-size: 19px; max-width: 650px; margin-bottom: 32px; }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 23px;
+      border-radius: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+    .btn-primary { background: white; color: #0f172a; }
+    .btn-outline { border: 1px solid rgba(255,255,255,.22); color: white; }
+
+    .preview-card, .card, .project, .contact-box {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 28px;
+    }
+    .preview-card { padding: 24px; }
+    .preview-inner { background: #111827; border-radius: 22px; padding: 24px; }
+    .metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 22px 0; }
+    .metric { background: rgba(255,255,255,.07); border-radius: 16px; padding: 15px; }
+    .metric span { display:block; color:#94a3b8; font-size:12px; }
+    .metric strong { font-size: 20px; }
+    .chart {
+      height: 210px;
+      display: flex;
+      align-items: end;
+      gap: 10px;
+      background: rgba(255,255,255,.06);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .bar { flex: 1; background: rgba(255,255,255,.58); border-radius: 10px 10px 0 0; }
+
+    section { padding: 70px 0; }
+    .eyebrow {
+      color: #93c5fd;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .card { padding: 26px; }
+
+    .projects { display: grid; gap: 28px; }
+    .project {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      padding: 30px;
+      align-items: center;
+    }
+    .tag { color: #94a3b8; font-size: 14px; margin-bottom: 8px; }
+    ul { list-style: none; margin-top: 18px; display: grid; gap: 10px; }
+    li {
+      background: rgba(255,255,255,.06);
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: #e2e8f0;
+    }
+    li::before { content: "✓ "; font-weight: bold; }
+
+    .media-box {
+      background: #111827;
+      border: 1px dashed rgba(255,255,255,.25);
+      border-radius: 22px;
+      padding: 18px;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #94a3b8;
+    }
+    .media-box img, .media-box video {
+      width: 100%;
+      border-radius: 18px;
+      display: block;
+    }
+    .placeholder {
+      padding: 30px;
+      color: #94a3b8;
+      font-size: 15px;
+    }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill {
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      padding: 10px 15px;
+      border-radius: 999px;
+      color: #e2e8f0;
+    }
+
+    .contact-box { text-align: center; padding: 60px 30px; }
+    .contact-box p { max-width: 720px; margin: 0 auto 28px; font-size: 18px; }
+    footer {
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding: 28px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    @media(max-width: 900px) {
+      .hero, .project { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      h1 { font-size: 40px; }
+      h2 { font-size: 30px; }
+      .nav-links { display: none; }
+      .metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div style="display:flex; align-items:center; gap:12px;">
+  
+  <img src="profile.jpg" 
+  style="
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid rgba(255,255,255,0.15);
+  ">
+
+  <div class="logo">Eugene Yarcia</div>
+
+</div>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero container">
+    <div>
+      <div class="badge">Business Intelligence • Analytics • Power BI </div>
+      <h1>Analytics that explain business direction.</h1>
+      <p>
+        I design business intelligence dashboards, analytics and reporting systems that help leaders understand performance and make faster strategic decisions..
+      </p>
+      <a href="#projects" class="btn btn-primary">View My Projects</a>
+      <a href="#contact" class="btn btn-outline">Work With Me</a>
+    </div>
+
+    <div class="preview-card">
+      <div class="preview-inner">
+        <div class="tag">Featured Dashboard Preview</div>
+
+<video autoplay muted loop playsinline 
+style="width:100%; border-radius:22px;">
+  <source src="Retail-demand-engine.mp4" type="video/mp4">
+</video>
+        </div>
+    <video autoplay muted loop playsinline 
+style="width:100%; border-radius:22px; margin-top:20px;">
+  <source src="sales-forecasting.mp4" type="video/mp4">
+</video>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="container">
+    <div class="eyebrow">Services</div>
+    <h2>What I can help with</h2>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Power BI Dashboards</h3>
+        <p>Clean and executive-ready dashboards for sales, supply chain, marketing, Ecommerce, HR, operations, finance, and management reporting.</p>
+      </div>
+      <div class="card">
+        <h3>Forecasting, Planning Tools, KPI & Templates</h3>
+        <p>Forecast models, planning calculators, and scenario tools that help teams estimate sales, demand, budget, and growth.</p>
+      </div>
+      <div class="card">
+        <h3>Data Automation</h3>
+        <p>Excel, Google Sheets, SharePoint, SQL, and Power Query workflows that make reports easier to refresh and maintain.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="container">
+    <div class="eyebrow">Featured Projects</div>
+    <h2>Sample Power BI projects</h2>
+
+    <div class="projects">
+
+      <div class="project">
+        <div>
+          <div class="tag">Power BI • Pricing Optimization • Executive Analytics</div>
+          <h3>Retail Demand & Pricing Optimization Engine</h3>
+          <p>A concept dashboard focused on turning pricing, promo behavior, elasticity, and competitor positioning into executive-level decisions. Instead of building a traditional sales dashboard, I approached this like an AI-powered retail intelligence platform..</p>
+          <ul>
+            <li>Dynamic Elasticity & Profit Optimization Quadrant</li>
+            <li>Promo Efficiency Scoring Engine</li>
+            <li>Competitor Price Intelligence Monitoring</li>
+            <li>AI-style Executive Recommendations</li>
+	    <li>Margin vs Discount Optimization Analysis</li>
+	    <li>Promo Performance Impact Matrix</li>
+	    <li>Pricing Threat Detection & Strategic Signals</li>
+
+          </ul>
+        </div>
+        <div class="media-box">
+          <video controls muted loop style="width:100%; border-radius:18px;">
+  <source src="Retail-demand-engine.mp4" type="video/mp4">
+</video>
+        </div>
+      </div>
+
+      <div class="project">
+        <div>
+          <div class="tag">Power BI • Campaign Performance Analysis • Promotional Campaign effectiveness</div>
+          <h3>Campaign Performance Intelligence Dashboard</h3>
+          <p>Most campaign reports explain what happened. Few explain why it happened.</p>
+<p>
+This dashboard helps identify which campaign mechanics generate the strongest sales impact, whether growth is driven by traffic or basket size, and which promotions deserve further investment, optimization, or discontinuation.
+</p>
+
+<p>
+Built in Power BI, the solution transforms campaign reporting into a decision-making tool by measuring incremental sales impact, promo efficiency, customer behavior, and overall campaign effectiveness.
+</p>
+          <ul>
+            <li>Identify the most effective campaign mechanics</li>
+            <li>Understand whether growth is traffic-driven or basket-driven</li>
+            <li>Evaluate promo efficiency using weighted performance scoring</li>
+            <li>Generate automated executive insights and recommendations</li>
+	    <li>Make smarter decisions on campaign expansion and optimization</li>
+          </ul>
+        </div>
+        <div class="media-box">
+          <video controls muted loop style="width:100%; border-radius:18px;">
+  <source src="Campaign-Performance.mp4" type="video/mp4">
+</video>
+        </div>
+      </div>
+
+ <div class="project">
+        <div>
+          <div class="tag">Power BI • HR Analytics • Workforce Insights</div>
+          <h3>HR Analytics Dashboard</h3>
+          <p>HR data is often treated as simple employee records.
+But when analyzed properly, it starts telling a much bigger story.I worked on transforming HR data into a dashboard that helps answer questions beyond basic headcount reporting:</p>
+          <ul>
+            <li>Where is attrition happening most?</li>
+            <li>Which departments have higher retention risk?</li>
+            <li>How does employee tenure vary across teams?</li>
+            <li>What workforce patterns can influence hiring and planning decisions?</li>
+          </ul>
+        </div>
+        <div class="media-box">
+          <video controls muted loop style="width:100%; border-radius:18px;">
+  <source src="HR-Analytics.mp4" type="video/mp4">
+</video>
+        </div>
+      </div>
+
+
+      <div class="project">
+        <div>
+          <div class="tag">Power BI • Sales forecasting Analytics  • Scenario Engine</div>
+          <h3>Sales Forecasting Analytics & Promo Scenario Engine</h3>
+          <p>End to End Sales Forecasting Analytics solution in Power BI designed to help management simulate future business performance, evaluate promotional impact, and improve forecasting decision-making.</p>
+          <ul>
+            <li>Multi-Method Forecasting Engine</li>
+            <li>Promo Scenario Simulation Engine</li>
+            <li>Dynamic Forecast Intelligence</li>
+            <li>Interactive Drill Analysis</li>
+<li>Executive Dashboard Design</li>
+          </ul>
+        </div>
+        <div class="media-box">
+          <video controls muted loop style="width:100%; border-radius:18px;">
+  <source src="sales-forecasting.mp4" type="video/mp4">
+</video>
+        </div>
+      </div>
+
+<div class="project">
+        <div>
+          <div class="tag">Power BI • Media Analytics  • Media optimization</div>
+          <h3>Media Budget Optimization Tool</h3>
+          <p>let’s be honest, boosting posts without a clear structure often leads to blind spending.
+
+To answer critical questions: 
+ “What happened?”
+ “How much should we actually spend?”
+
+I built a Media Calculator — not just a dashboard, but a decision-making tool designed to optimize how companies invest in social media.</p>
+          <ul>
+            <li>Smarter and more controlled ad spending</li>
+            <li>Clear visibility on cost efficiency</li>
+            <li>Data-backed planning instead of assumptions</li>
+            <li>Scalable and repeatable media strategy</li>
+<li>Executive Dashboard Design</li>
+          </ul>
+        </div>
+        <div class="media-box">
+          <video controls muted loop style="width:100%; border-radius:18px;">
+  <source src="media-calculator.mp4" type="video/mp4">
+</video>
+        </div>
+      </div>
+
+  </section>
+
+  <section id="skills" class="container">
+    <div class="eyebrow">Skills</div>
+    <h2>Tools and capabilities</h2>
+    <div class="skills">
+      <span class="skill">Power BI</span>
+      <span class="skill">DAX</span>
+      <span class="skill">Power Query</span>
+      <span class="skill">Excel</span>
+      <span class="skill">SQL</span>
+      <span class="skill">Google Sheets</span>
+      <span class="skill">Data Modeling</span>
+      <span class="skill">Forecasting</span>
+      <span class="skill">Sales Analytics</span>
+      <span class="skill">Marketing Analytics</span>
+      <span class="skill">Executive Reporting</span>
+<span class="skill">Supply Chain Analytics</span>
+<span class="skill">Financial Reporting</span>
+<span class="skill">Ecommerce Analytics</span>
+<span class="skill">Operations</span>
+    </div>
+  </section>
+
+  <section id="contact" class="container">
+    <div class="contact-box">
+      <h2>Let’s turn your data into business direction.</h2>
+      <p>
+        Available for Power BI dashboards, automated reporting, forecasting tools, marketing analytics, sales analysis, and executive reporting projects.
+      </p>
+      <a href="mailto:yarciaeugene925@gmail.com" class="btn btn-primary">Email Me</a>
+      <a href="https://www.linkedin.com/in/eugeneyarcia" class="btn btn-outline">LinkedIn Profile</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Eugene Yarcia. Business Intelligence Portfolio.
+</footer>
+
+</body>
+</html>
